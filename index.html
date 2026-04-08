@@ -48,7 +48,7 @@ canvas {
   const ctx = canvas.getContext('2d');
   const dpr = window.devicePixelRatio || 1;
   const REF_W = 800;
-  const BASE_CHAR_SIZE = 90;
+  const BASE_CHAR_SIZE = 58; // 90 * 0.65
   let scale = 1;
   let CHAR_SIZE = 90;
   let W, H;
@@ -257,7 +257,7 @@ canvas {
   function spawnItem() {
     const types = ['candy', 'candy', 'candy', 'heart', 'heart', 'star'];
     const type = types[Math.floor(Math.random() * types.length)];
-    const size = Math.round(65 * scale);
+    const size = Math.round(42 * scale); // 65 * 0.65
     items.push({
       type: type,
       x: -50,
@@ -276,7 +276,7 @@ canvas {
       else if (r < 0.4) type = 'bomb';
     }
 
-    const size = Math.round(65 * scale);
+    const size = Math.round(42 * scale); // 65 * 0.65
     obstacles.push({
       type: type,
       x: -50,
@@ -976,7 +976,7 @@ canvas {
   function drawHUD() {
     const s = scale;
     // HP hearts - top left
-    const heartSize = Math.round(Math.max(28, 36 * s));
+    const heartSize = Math.round(Math.max(22, 29 * s)); // 80%
     const heartPad = heartSize * 1.35;
     const hudY = Math.round(12 * s);
     const hudMargin = Math.round(14 * s);
@@ -994,7 +994,7 @@ canvas {
     }
 
     // Score - top center
-    const scoreSize = Math.round(Math.max(24, 34 * s));
+    const scoreSize = Math.round(Math.max(19, 27 * s)); // 80%
     ctx.font = 'bold ' + scoreSize + 'px "Helvetica Neue", Arial, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillStyle = '#fff';
@@ -1004,7 +1004,7 @@ canvas {
     ctx.fillText(score.toString(), W / 2, hudY + 4);
 
     // Pause button - top right corner
-    pauseBtnSize = Math.round(Math.max(32, 40 * s));
+    pauseBtnSize = Math.round(Math.max(26, 32 * s)); // 80%
     pauseBtnX = W - pauseBtnSize - hudMargin;
     pauseBtnY = hudY;
     ctx.fillStyle = 'rgba(0,0,0,0.35)';
@@ -1027,7 +1027,7 @@ canvas {
     ctx.textBaseline = 'middle';
     const labelW = ctx.measureText('ENERGY').width + Math.round(8 * s);
     const gaugeW = Math.round(Math.max(120, Math.min(200, W * 0.22)));
-    const gaugeH = Math.round(Math.max(22, 26 * s));
+    const gaugeH = Math.round(Math.max(18, 21 * s)); // 80%
     const gaugeX = pauseBtnX - gaugeW - Math.round(12 * s);
     const gaugeY = hudY + Math.round((pauseBtnSize - gaugeH) / 2);
     const labelX = gaugeX - Math.round(4 * s);
@@ -1100,7 +1100,7 @@ canvas {
     // Draw character image
     const titleImg = [imgFly1, imgFly2][Math.floor(Date.now() / FLY_FRAME_INTERVAL) % 2];
     if (titleImg.complete && titleImg.naturalWidth > 0) {
-      const size = Math.min(240, W * 0.35);
+      const size = Math.min(192, W * 0.28); // 80%
       const aspect = titleImg.naturalWidth / titleImg.naturalHeight;
       let dw, dh;
       if (aspect >= 1) { dw = size; dh = size / aspect; }
